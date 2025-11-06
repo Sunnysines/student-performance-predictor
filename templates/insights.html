@@ -10,13 +10,23 @@
         <div class="card mb-4">
             <div class="card-body">
                 <h4 class="card-title">Factor Impact Analysis</h4>
-                <p class="card-text">How different factors correlate with your performance:</p>
+                <p class="card-text">
+                    Impact analysis based on your 
+                    <select class="form-select-sm d-inline-block w-auto" id="timeRange">
+                        <option value="day">last day</option>
+                        <option value="week" selected>last week</option>
+                        <option value="month">last month</option>
+                        <option value="all">all time</option>
+                    </select>
+                    of entries:
+                </p>
                 <div class="table-responsive">
                     <table class="table">
                         <thead>
                             <tr>
                                 <th>Factor</th>
-                                <th>Impact</th>
+                                <th style="width: 70%">Impact</th>
+                                <th>Correlation</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -32,9 +42,14 @@
                                                 aria-valuenow="{{ (correlation * 100)|round(1) }}"
                                                 aria-valuemin="0"
                                                 aria-valuemax="100">
-                                                {{ '%.2f'|format(correlation) }}
+                                                {{ 'Positive' if correlation > 0 else 'Negative' }} Impact
                                             </div>
                                         </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge {% if correlation > 0 %}bg-success{% else %}bg-danger{% endif %}">
+                                            {{ '%0.2f'|format(correlation) }}
+                                        </span>
                                     </td>
                                 </tr>
                             {% endfor %}

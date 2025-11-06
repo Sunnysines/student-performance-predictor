@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="mb-4">Upload Dataset (CSV / Excel)</h2>
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="mb-3">
+                <input type="file" name="file" class="form-control" accept=".csv,.xls,.xlsx" required>
+            </div>
+            <div class="mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="true" id="includeRecent" name="include_recent">
+                    <label class="form-check-label" for="includeRecent">
+                        Include Recent Entries in Analysis
+                    </label>
+                </div>
+            </div>
+            <div class="mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="true" id="importEntries" name="import_entries">
+                    <label class="form-check-label" for="importEntries">
+                        Import uploaded rows into Recent Entries (adds to your log and retrains model)
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Modal for confirmation -->
+            <div class="modal fade" id="confirmModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Confirm Upload</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p id="confirmMessage"></p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary" id="confirmUpload">Proceed</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="showConfirmation()">Upload & Process</button>
+        </form>
+
+        {% if result %}
+        <hr>
+        <h5>Results</h5>
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-3 text-muted">Processing Summary</h6>
+                {% if result.action == 'retrained' %}
+                <div class="alert alert-success">
+                    <strong>Success!</strong> Model retrained with {{ result.n_rows_used }} rows of data.
+                </div>
+                {% endif %}
+                
+                {% if result.insights %}
+                <div class="mt-4">
+                    <h6>Dataset Insights:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Mean</th>
+                                    <th>Min</th>
+                                    <th>Max</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for col, stats in result.insights.summary.items() %}
+                                <tr>
+                                    <td>{{ col }}</td>
+                                    <td>{{ "%.2f"|format(stats.mean) }}</td>
+                                    <td>{{ "%.2f"|format(stats.min) }}</td>
+                                    <td>{{ "%.2f"|format(stats.max) }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if result.recommendations %}
+                <div class="mt-4">
+                    <h6>Recommendations:</h6>
+                    <ul class="list-group">
+                    {% for rec in result.recommendations %}
+                        <li class="list-group-item">{{ rec }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function showConfirmation() {
+    const includeRecent = document.getElementById('includeRecent').checked;
+    const file = document.querySelector('input[type="file"]').files[0];
+    if (!file) {
+        alert('Please select a file first.');
+        return;
+    }
+    
+    let message = `Are you sure you want to upload ${file.name}?<br><br>`;
+    message += includeRecent ? 
+        'Recent entries will be included in model training.' :
+        'Recent entries will not be included in model training.';
+    
+    document.getElementById('confirmMessage').innerHTML = message;
+    new bootstrap.Modal(document.getElementById('confirmModal')).show();
+}
+
+document.getElementById('confirmUpload').addEventListener('click', function() {
+    document.getElementById('uploadForm').submit();
+});
+</script>
+{% endblock %}

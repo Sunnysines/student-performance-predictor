@@ -6,37 +6,261 @@
         <h2 class="mb-4">Log Daily Entry</h2>
         <form method="POST">
             <div class="mb-3">
-                <label for="sleep_duration" class="form-label">Sleep Duration (hours)</label>
-                <input type="number" step="0.5" class="form-control" id="sleep_duration" name="sleep_duration" required min="0" max="24">
+                <label for="entry_date" class="form-label">Date</label>
+                <input type="date" class="form-control" id="entry_date" name="entry_date" 
+                    required value="{{ today_date }}">
+            </div>
+
+            <div class="mb-3">
+                <label for="sleep_duration" class="form-label">Sleep Duration</label>
+                <div class="input-group">
+                    <input type="time" class="form-control" id="sleep_start" name="sleep_start" required>
+                    <span class="input-group-text">to</span>
+                    <input type="time" class="form-control" id="sleep_end" name="sleep_end" required>
+                    <input type="hidden" id="sleep_duration" name="sleep_duration">
+                </div>
+                <small class="form-text text-muted">Select your sleep time range</small>
             </div>
             
             <div class="mb-3">
-                <label for="study_hours" class="form-label">Study Hours</label>
-                <input type="number" step="0.5" class="form-control" id="study_hours" name="study_hours" required min="0" max="24">
+                <label for="study_hours" class="form-label">Study Duration</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="study_hours" name="study_hours" required pattern="^(?:2[0-3]|[01]?[0-9]):[0-5][0-9]:[0-5][0-9]$" placeholder="HH:MM:SS">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#studyLogModal">
+                        <i class="bi bi-plus-circle"></i> Log Sessions
+                    </button>
+                </div>
+                <small class="form-text text-muted">Enter total study time or use session logger</small>
             </div>
             
             <div class="mb-3">
-                <label for="stress_level" class="form-label">Stress Level (1-10)</label>
-                <input type="number" class="form-control" id="stress_level" name="stress_level" required min="1" max="10">
+                <label for="stress_level" class="form-label">Stress Level</label>
+                <select class="form-select" id="stress_level" name="stress_level" required>
+                    <option value="">Select stress level...</option>
+                    <option value="1">1 - Very Relaxed (Calm, peaceful, no worries)</option>
+                    <option value="2">2 - Minimal Stress (Minor concerns)</option>
+                    <option value="3">3 - Slight Stress (Noticeable but manageable)</option>
+                    <option value="4">4 - Moderate (Some pressure, but coping)</option>
+                    <option value="5">5 - Medium Stress (Clear tension, occasional anxiety)</option>
+                    <option value="6">6 - Increased Stress (Frequent worry, difficulty relaxing)</option>
+                    <option value="7">7 - High Stress (Constant pressure, trouble focusing)</option>
+                    <option value="8">8 - Very High (Overwhelmed, physical symptoms)</option>
+                    <option value="9">9 - Severe Stress (Intense anxiety, difficulty functioning)</option>
+                    <option value="10">10 - Extreme Stress (Complete overwhelm, burnout)</option>
+                </select>
             </div>
             
             <div class="mb-3">
-                <label for="extracurricular_hours" class="form-label">Extracurricular Activities (hours)</label>
-                <input type="number" step="0.5" class="form-control" id="extracurricular_hours" name="extracurricular_hours" required min="0" max="24">
+                <label for="extracurricular_hours" class="form-label">Extracurricular Activities</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="extracurricular_hours" name="extracurricular_hours" required pattern="^(?:2[0-3]|[01]?[0-9]):[0-5][0-9]:[0-5][0-9]$" placeholder="HH:MM:SS">
+                </div>
             </div>
             
             <div class="mb-3">
-                <label for="social_interaction_hours" class="form-label">Social Interaction (hours)</label>
-                <input type="number" step="0.5" class="form-control" id="social_interaction_hours" name="social_interaction_hours" required min="0" max="24">
+                <label for="social_interaction_hours" class="form-label">Social Interaction</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="social_interaction_hours" name="social_interaction_hours" required pattern="^(?:2[0-3]|[01]?[0-9]):[0-5][0-9]:[0-5][0-9]$" placeholder="HH:MM:SS">
+                </div>
             </div>
             
             <div class="mb-3">
-                <label for="physical_activity_hours" class="form-label">Physical Activity (hours)</label>
-                <input type="number" step="0.5" class="form-control" id="physical_activity_hours" name="physical_activity_hours" required min="0" max="24">
+                <label for="physical_activity_hours" class="form-label">Physical Activity</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="physical_activity_hours" name="physical_activity_hours" required pattern="^(?:2[0-3]|[01]?[0-9]):[0-5][0-9]:[0-5][0-9]$" placeholder="HH:MM:SS">
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="journal" class="form-label">Daily Journal (Optional)</label>
+                <div class="input-group">
+                    <textarea class="form-control" id="journal" name="journal" rows="4" placeholder="How was your day? Share your thoughts, feelings, or experiences..."></textarea>
+                    <button type="button" class="btn btn-outline-secondary emoji-picker" data-bs-toggle="popover" data-bs-placement="top">
+                        😊
+                    </button>
+                </div>
             </div>
             
             <button type="submit" class="btn btn-primary">Submit Entry</button>
         </form>
     </div>
 </div>
+
+<!-- Study Session Logger Modal -->
+<div class="modal fade" id="studyLogModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Study Session Logger</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Session Duration</label>
+                    <div class="input-group mb-2">
+                        <input type="time" class="form-control" id="sessionStart">
+                        <span class="input-group-text">to</span>
+                        <input type="time" class="form-control" id="sessionEnd">
+                        <button class="btn btn-outline-primary" onclick="addSession()">Add</button>
+                    </div>
+                </div>
+                <div id="sessionList" class="list-group">
+                    <!-- Study sessions will be added here -->
+                </div>
+                <div class="text-end mt-3">
+                    <span class="me-3">Total: <span id="totalStudyTime">00:00:00</span></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="applyTotalTime()">Apply Total</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize emoji picker
+    const emojiBtn = document.querySelector('.emoji-picker');
+    const journal = document.getElementById('journal');
+    
+    const emojis = [
+        '😊', '😢', '😴', '😫', '😤', '🤔', '📚', '💪',
+        '🎮', '🎵', '🏃', '🍎', '☕', '🌟', '💡', '✅'
+    ];
+    
+    const popoverContent = `
+        <div class="emoji-grid">
+            ${emojis.map(emoji => `
+                <button type="button" class="btn btn-light emoji-btn" onclick="insertEmoji('${emoji}')">${emoji}</button>
+            `).join('')}
+        </div>
+    `;
+    
+    new bootstrap.Popover(emojiBtn, {
+        html: true,
+        content: popoverContent,
+        trigger: 'click'
+    });
+    
+    // Calculate sleep duration
+    ['sleep_start', 'sleep_end'].forEach(id => {
+        document.getElementById(id).addEventListener('change', calculateSleepDuration);
+    });
+    
+    // Time input validation
+    document.querySelectorAll('input[pattern]').forEach(input => {
+        input.addEventListener('input', function() {
+            validateTimeInput(this);
+        });
+    });
+});
+
+function insertEmoji(emoji) {
+    const journal = document.getElementById('journal');
+    journal.value += emoji;
+}
+
+function calculateSleepDuration() {
+    const start = document.getElementById('sleep_start').value;
+    const end = document.getElementById('sleep_end').value;
+    
+    if (start && end) {
+        let startDate = new Date(`2000-01-01T${start}`);
+        let endDate = new Date(`2000-01-01T${end}`);
+        
+        if (endDate < startDate) {
+            endDate.setDate(endDate.getDate() + 1);
+        }
+        
+        const diff = (endDate - startDate) / (1000 * 60 * 60);
+        document.getElementById('sleep_duration').value = diff.toFixed(2);
+    }
+}
+
+function validateTimeInput(input) {
+    const pattern = /^(?:2[0-3]|[01]?[0-9]):[0-5][0-9]:[0-5][0-9]$/;
+    if (input.value && !pattern.test(input.value)) {
+        input.setCustomValidity('Please enter time in HH:MM:SS format');
+    } else {
+        input.setCustomValidity('');
+    }
+}
+
+let studySessions = [];
+
+function addSession() {
+    const start = document.getElementById('sessionStart').value;
+    const end = document.getElementById('sessionEnd').value;
+    
+    if (!start || !end) return;
+    
+    let startTime = new Date(`2000-01-01T${start}`);
+    let endTime = new Date(`2000-01-01T${end}`);
+    
+    if (endTime < startTime) {
+        endTime.setDate(endTime.getDate() + 1);
+    }
+    
+    const duration = (endTime - startTime) / 1000; // in seconds
+    studySessions.push(duration);
+    
+    updateSessionList();
+    calculateTotalTime();
+}
+
+function updateSessionList() {
+    const list = document.getElementById('sessionList');
+    list.innerHTML = studySessions.map((seconds, index) => `
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            Session ${index + 1}: ${formatTime(seconds)}
+            <button class="btn btn-sm btn-danger" onclick="removeSession(${index})">Remove</button>
+        </div>
+    `).join('');
+}
+
+function removeSession(index) {
+    studySessions.splice(index, 1);
+    updateSessionList();
+    calculateTotalTime();
+}
+
+function calculateTotalTime() {
+    const total = studySessions.reduce((a, b) => a + b, 0);
+    document.getElementById('totalStudyTime').textContent = formatTime(total);
+    return total;
+}
+
+function formatTime(seconds) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = Math.floor(seconds % 60);
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function applyTotalTime() {
+    const total = calculateTotalTime();
+    document.getElementById('study_hours').value = formatTime(total);
+    bootstrap.Modal.getInstance(document.getElementById('studyLogModal')).hide();
+}
+</script>
+
+<style>
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 5px;
+}
+
+.emoji-btn {
+    font-size: 1.2em;
+    padding: 5px;
+}
+
+.popover {
+    max-width: 200px;
+}
+</style>
 {% endblock %}

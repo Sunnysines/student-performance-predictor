@@ -41,6 +41,16 @@ python app.py
 
 3. Register a new account and start logging your daily activities
 
+## Ingesting an external dataset
+
+You can upload a CSV or Excel dataset from the web UI (after logging in) at `/upload_dataset`, or run the ingestion script directly:
+
+```powershell
+python ingest_dataset.py "C:\path\to\student_lifestyle_dataset.csv"
+```
+
+The model will try to map columns to the expected features (sleep_duration, study_hours, stress_level, extracurricular_hours, social_interaction_hours, physical_activity_hours). If a matching target column (performance/score/grade) exists it will use it as labels and retrain; otherwise the model will generate pseudo-labels and retrain, or produce descriptive insights when mapping is incomplete.
+
 ## Input Parameters
 
 - Sleep Duration (hours)

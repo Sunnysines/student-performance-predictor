@@ -22,3 +22,236 @@ body {
     line-height: 1.5rem;
     color: white;
 }
+
+/* Entry Card Styling */
+.entry-card {
+    background: #fff;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.entry-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.entry-header {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.entry-content {
+    padding: 1.5rem;
+}
+
+.move-buttons {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.move-buttons .btn {
+    padding: 0.25rem 0.5rem;
+    color: #6c757d;
+    transition: all 0.2s ease;
+}
+
+.move-buttons .btn:hover {
+    color: #0d6efd;
+    background: rgba(13, 110, 253, 0.1);
+}
+
+.performance-badge {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.performance-badge .badge {
+    font-size: 0.85rem;
+    padding: 0.35em 0.65em;
+}
+
+/* Metrics Grid Styling */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.metric-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.metric-card i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #0d6efd;
+}
+
+.metric-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.metric-label {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+/* Journal Modal & Preview */
+.journal-modal .modal-content {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+
+.journal-modal .modal-header {
+    background: #f8f9fa;
+    border-radius: 1rem 1rem 0 0;
+    padding: 1.5rem;
+}
+
+.journal-modal .modal-body {
+    padding: 2rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.journal-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0.5rem rgba(0,0,0,0.05);
+}
+
+.journal-preview {
+    background: rgba(13, 110, 253, 0.05);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.journal-preview i {
+    font-size: 1.25rem;
+    color: #0d6efd;
+}
+
+.journal-preview-text {
+    color: #6c757d;
+    flex: 1;
+    font-style: italic;
+}
+
+.journal-read-more {
+    white-space: nowrap;
+    color: #0d6efd;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.journal-read-more:hover {
+    color: #0a58ca;
+    text-decoration: none;
+}
+
+/* Chart Styling */
+#performanceChart {
+    min-height: 300px;
+}
+
+/* Journal Modal Styling */
+.journal-modal .modal-content {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.journal-modal .modal-header {
+    background: #f8f9fa;
+    border-radius: 1rem 1rem 0 0;
+    padding: 1.5rem;
+}
+
+.journal-modal .modal-title {
+    font-size: 1.25rem;
+    color: #212529;
+}
+
+.journal-modal .modal-title i {
+    margin-right: 0.5rem;
+}
+
+.journal-modal .modal-body {
+    padding: 2rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.journal-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #212529;
+    white-space: pre-wrap;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+.journal-preview {
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.journal-preview i {
+    font-size: 1.25rem;
+    color: #0d6efd;
+}
+
+.journal-preview-text {
+    color: #6c757d;
+    flex: 1;
+    font-style: italic;
+}
+
+.journal-read-more {
+    white-space: nowrap;
+    color: #0d6efd;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.journal-read-more:hover {
+    color: #0a58ca;
+    text-decoration: none;
+}
