@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Your Dashboard</h2>
+        
+        <!-- Performance Overview -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title">Performance Overview</h4>
+                {% if entries|length %}
+                <canvas id="performanceChart"></canvas>
+                {% else %}
+                <div class="alert alert-info">No entries yet. <a href="{{ url_for('log_entry') }}">Log your first entry</a> to see predictions and trends.</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Recent Entries -->
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Recent Entries</h4>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Sleep</th>
+                                <th>Study</th>
+                                <th>Stress</th>
+                                <th>Extracurricular</th>
+                                <th>Social</th>
+                                <th>Physical</th>
+                                <th>Predicted Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in entries %}
+                            <tr>
+                                <td>{{ entry.date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ entry.sleep_duration }}h</td>
+                                <td>{{ entry.study_hours }}h</td>
+                                <td>{{ entry.stress_level }}/10</td>
+                                <td>{{ entry.extracurricular_hours }}h</td>
+                                <td>{{ entry.social_interaction_hours }}h</td>
+                                <td>{{ entry.physical_activity_hours }}h</td>
+                                <td>{{ "%.1f"|format(entry.performance_score) }}%</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center">No entries yet. Add a new entry to see predictions.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if labels and scores %}
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    var ctxElem = document.getElementById('performanceChart');
+    if (!ctxElem) return;
+    var ctx = ctxElem.getContext('2d');
+
+    // Labels and scores prepared server-side and passed as template variables
+    var dates = JSON.parse('{{ labels|tojson|safe }}');
+    var scores = JSON.parse('{{ scores|tojson|safe }}');
+
+    if (!dates.length || !scores.length) return;
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Predicted Performance',
+                data: scores,
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Performance Score (%)'
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

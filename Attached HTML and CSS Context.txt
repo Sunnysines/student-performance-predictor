@@ -1,0 +1,62 @@
+Attached HTML and CSS Context
+
+<html><head><script type="text/javascript" src="/___vscode_livepreview_injected_script"></script></head><body>{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2 text-center">
+        <h1 class="display-4 mb-4">Welcome to Student Performance Predictor</h1>
+        <p class="lead">
+            Track your lifestyle habits and get personalized insights to improve your academic performance.
+        </p>
+        {% if not current_user.is_authenticated %}
+        <div class="mt-4">
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-2">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">Register</a>
+        </div>
+        {% else %}
+        <div class="mt-4">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Track Daily Habits</h5>
+                <p class="card-text">Log your daily activities, sleep patterns, and study hours to build a comprehensive profile.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Get AI Predictions</h5>
+                <p class="card-text">Our machine learning model analyzes your habits to predict academic performance.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Personalized Insights</h5>
+                <p class="card-text">Receive data-driven recommendations to improve your academic performance.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}</body></html>
+
+
+/* Matched Rule from user-agent */
+html {
+  display: block;
+}
+
+/* Matched Rule from user-agent */
+:root {
+  view-transition-name: root;
+}

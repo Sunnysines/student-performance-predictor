@@ -1,0 +1,24 @@
+/* Custom styles */
+body {
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    margin-bottom: 2rem;
+}
+
+.card {
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.progress {
+    height: 1.5rem;
+}
+
+.progress-bar {
+    transition: width .6s ease;
+    text-align: center;
+    line-height: 1.5rem;
+    color: white;
+}

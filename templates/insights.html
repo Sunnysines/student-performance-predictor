@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Performance Insights</h2>
+        
+        <!-- Correlations -->
+        {% if correlations %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title">Factor Impact Analysis</h4>
+                <p class="card-text">How different factors correlate with your performance:</p>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for factor, correlation in correlations.items() %}
+                                <tr>
+                                    <td>{{ factor.replace('_', ' ').title() }}</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar {% if correlation > 0 %}bg-success{% else %}bg-danger{% endif %}"
+                                                role="progressbar"
+                                                data-width="{{ (correlation * 100)|abs|round(0) }}"
+                                                style="width: 0%"
+                                                aria-valuenow="{{ (correlation * 100)|round(1) }}"
+                                                aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                {{ '%.2f'|format(correlation) }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">No data yet — log entries to see correlations and impact analysis.</div>
+        {% endif %}
+        
+        <!-- Recommendations -->
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Personalized Recommendations</h4>
+                {% if recommendations %}
+                <ul class="list-group">
+                    {% for recommendation in recommendations %}
+                    <li class="list-group-item">{{ recommendation }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="card-text">Log more entries to receive personalized recommendations.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.progress-bar').forEach(function(bar) {
+        const width = bar.getAttribute('data-width');
+        if (width) {
+            setTimeout(() => {
+                bar.style.width = width + '%';
+            }, 100); // Small delay for animation
+        }
+    });
+});
+</script>
+{% endblock %}

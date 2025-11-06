@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="mb-4">Log Daily Entry</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="sleep_duration" class="form-label">Sleep Duration (hours)</label>
+                <input type="number" step="0.5" class="form-control" id="sleep_duration" name="sleep_duration" required min="0" max="24">
+            </div>
+            
+            <div class="mb-3">
+                <label for="study_hours" class="form-label">Study Hours</label>
+                <input type="number" step="0.5" class="form-control" id="study_hours" name="study_hours" required min="0" max="24">
+            </div>
+            
+            <div class="mb-3">
+                <label for="stress_level" class="form-label">Stress Level (1-10)</label>
+                <input type="number" class="form-control" id="stress_level" name="stress_level" required min="1" max="10">
+            </div>
+            
+            <div class="mb-3">
+                <label for="extracurricular_hours" class="form-label">Extracurricular Activities (hours)</label>
+                <input type="number" step="0.5" class="form-control" id="extracurricular_hours" name="extracurricular_hours" required min="0" max="24">
+            </div>
+            
+            <div class="mb-3">
+                <label for="social_interaction_hours" class="form-label">Social Interaction (hours)</label>
+                <input type="number" step="0.5" class="form-control" id="social_interaction_hours" name="social_interaction_hours" required min="0" max="24">
+            </div>
+            
+            <div class="mb-3">
+                <label for="physical_activity_hours" class="form-label">Physical Activity (hours)</label>
+                <input type="number" step="0.5" class="form-control" id="physical_activity_hours" name="physical_activity_hours" required min="0" max="24">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Submit Entry</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
